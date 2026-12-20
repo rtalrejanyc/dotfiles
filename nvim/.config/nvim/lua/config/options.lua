@@ -1,11 +1,12 @@
--- vim.o.completeopt = 'menu,menuone,noinsert,noselect'
-vim.o.expandtab = true
-vim.o.ignorecase = true
-vim.o.shiftwidth = 4
-vim.o.showmode = false
-vim.o.smartcase = true
-vim.o.tabstop = 4
-vim.o.undofile = true
+local o = vim.o
 
-vim.wo.number = true
-vim.wo.signcolumn = 'yes'
+o.expandtab = true
+o.shiftwidth = 4
+o.tabstop = 4
+o.ignorecase = true
+o.smartcase = true
+o.showmode = false -- lualine shows the mode
+o.undofile = true
+o.number = true
+o.signcolumn = 'yes'
+o.winborder = 'rounded'

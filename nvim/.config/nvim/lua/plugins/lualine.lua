@@ -1,12 +1,8 @@
 return {
     'nvim-lualine/lualine.nvim',
+    event = 'VeryLazy', -- after first screen draw
     dependencies = { 'nvim-tree/nvim-web-devicons' },
-    config = function()
-        local lualine = require('lualine')
-        lualine.setup {
-            options = {
-                theme = 'onedark_vivid',
-            }
-        }
-    end,
+    opts = {
+        options = { theme = 'onedark_vivid' },
+    },
 }

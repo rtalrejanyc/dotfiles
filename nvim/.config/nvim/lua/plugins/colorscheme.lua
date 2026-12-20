@@ -1,7 +1,8 @@
 return {
-    "olimorris/onedarkpro.nvim",
-    priority = 1000, -- Ensure it loads first
+    'olimorris/onedarkpro.nvim',
+    lazy = false,
+    priority = 1000,
     config = function()
-        vim.cmd.colorscheme "onedark_vivid"
-    end
+        vim.cmd.colorscheme('onedark_vivid')
+    end,
 }
