@@ -20,7 +20,7 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup({
     spec = { { import = 'plugins' } },
     defaults = { lazy = true },
-    install = { colorscheme = { 'onedark_vivid' } },
+    install = { colorscheme = { 'catppuccin' } },
     checker = { enabled = false },
     change_detection = { notify = false },
     rocks = { enabled = false },

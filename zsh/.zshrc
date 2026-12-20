@@ -3,6 +3,9 @@ autoload -Uz compinit && compinit -C
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # case-insensitive
 zstyle ':completion:*' menu select
 
+# Catppuccin Mocha colors for zsh-syntax-highlighting (must come before it loads)
+source ~/dotfiles/zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
+
 source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 antidote load ${ZDOTDIR:-$HOME}/.zsh_plugins.txt
 
@@ -23,6 +26,10 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 bindkey -M vicmd 'k' history-substring-search-up
 bindkey -M vicmd 'j' history-substring-search-down
+
+# Catppuccin Mocha for tools with their own themes
+export BAT_THEME='Catppuccin Mocha'
+export EZA_CONFIG_DIR=~/.config/eza # theme.yml (eza looks in ~/Library on macOS otherwise)
 
 # aliases
 alias grep='grep -E'
@@ -55,7 +62,11 @@ alias gitco='git checkout'
 alias gitst='git stash'
 
 # fzf (Homebrew): Ctrl-T files, Ctrl-R history, Alt-C cd
-export FZF_DEFAULT_OPTS="--tmux 80%"
+export FZF_DEFAULT_OPTS="--tmux 80% \
+--color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8 \
+--color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC \
+--color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
+--color=selected-bg:#45475A,border:#6C7086,label:#CDD6F4" # Catppuccin Mocha
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"

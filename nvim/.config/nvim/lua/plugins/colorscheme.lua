@@ -1,8 +1,14 @@
 return {
-    'olimorris/onedarkpro.nvim',
+    'catppuccin/nvim',
+    name = 'catppuccin',
     lazy = false,
     priority = 1000,
-    config = function()
-        vim.cmd.colorscheme('onedark_vivid')
+    opts = {
+        flavour = 'mocha',
+        integrations = { snacks = { enabled = true }, which_key = true },
+    },
+    config = function(_, opts)
+        require('catppuccin').setup(opts)
+        vim.cmd.colorscheme('catppuccin')
     end,
 }
