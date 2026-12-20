@@ -1,40 +1,77 @@
+# completion (-C: reuse the cached dump, skip the security check)
+autoload -Uz compinit && compinit -C
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # case-insensitive
+zstyle ':completion:*' menu select
+
 source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 antidote load ${ZDOTDIR:-$HOME}/.zsh_plugins.txt
 
+# history, shared across tmux panes
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks
+
 # vi mode
 bindkey -v
+KEYTIMEOUT=1 # no delay after Esc
 bindkey "^H" backward-delete-char
 bindkey "^?" backward-delete-char
 
+# history-substring-search: type a prefix, then Up/Down (or k/j in normal mode)
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey -M vicmd 'k' history-substring-search-up
+bindkey -M vicmd 'j' history-substring-search-down
+
 # aliases
-alias cp='nocorrect cp'
-alias mkdir='nocorrect mkdir'
-alias grep='egrep'
-alias la='ls -latrFG'
+alias grep='grep -E'
+alias ls='eza --icons=auto'
+alias la='eza -la --classify --sort=modified --git --icons=auto' # newest at bottom, like ls -latr
+alias lt='eza --tree --level=2 --icons=auto'
+alias top='btop'
 alias rm='rm -i'
 alias vd='vimdiff'
-alias c='cat'
+alias c='bat --paging=never'
 alias l='less'
 alias h='head'
 alias t='tail'
 alias vim='nvim'
 alias v='vim'
 
+# git
+alias gits='git status'
+alias gitl='git log'
+alias gitd='git diff'
+alias gitds='git diff --staged'
+alias gita='git add'
+alias gitaa='git add -A'
+alias gitc='git commit'
+alias gitcm='git commit -m'
+alias gitp='git push'
+alias gitpl='git pull'
+alias gitb='git branch'
+alias gitco='git checkout'
+alias gitst='git stash'
+
+# fzf (Homebrew): Ctrl-T files, Ctrl-R history, Alt-C cd
 export FZF_DEFAULT_OPTS="--tmux 80%"
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+source <(fzf --zsh)
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/opt/homebrew/Caskroom/miniconda/base/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
-        . "/opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh"
-    else
-        export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
+# ~/.local/bin is added in ~/.zshenv
+export PATH="/Library/TeX/texbin:$PATH"
 
+# pager: Homebrew less. -R colors, -F quit if one screen, -i smart-case search,
+# -M position in prompt, -j.3 keep matches off the top edge, mouse wheel scrolling
+export PAGER=less
+export LESS='-R -F -i -M -j.3 --mouse --wheel-lines=3 --use-color'
+export MANPAGER="sh -c 'col -bx | bat -l man -p'" # colored man pages (still less underneath)
+export MANROFFOPT='-c'
+
+# claude code + tmux helpers (cn, cw, cr, cs, cdone)
+export EDITOR=nvim
+source ~/dotfiles/zsh/claude.zsh
